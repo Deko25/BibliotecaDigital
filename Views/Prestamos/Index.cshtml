@@ -1,0 +1,28 @@
+@model IEnumerable<Prestamo>
+<h2>Préstamos</h2>
+
+<table class="table">
+    <thead><tr><th>ID</th><th>Usuario</th><th>Libro</th><th>Prestado</th><th>Devolución esperada</th><th>Devuelto</th><th>Acciones</th></tr></thead>
+    <tbody>
+    @foreach(var p in Model)
+    {
+        <tr>
+            <td>@p.Id</td>
+            <td>@p.Usuario?.Nombre</td>
+            <td>@p.Libro?.Titulo</td>
+            <td>@p.FechaPrestamo.ToLocalTime().ToString("yyyy-MM-dd")</td>
+            <td>@p.FechaDevolucion.ToString("yyyy-MM-dd")</td>
+            <td>@(p.FechaDevolucionReal.HasValue ? p.FechaDevolucionReal.Value.ToString("yyyy-MM-dd") : "—")</td>
+            <td>
+                @if (p.FechaDevolucionReal == null)
+                {
+                    <form asp-action="Devolver" method="post" style="display:inline">
+                        <input type="hidden" name="id" value="@p.Id" />
+                        <button type="submit" class="btn btn-success btn-sm">Devolver</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
