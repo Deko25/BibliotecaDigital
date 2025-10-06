@@ -15,7 +15,7 @@ public class UsuarioController : Controller
     public IActionResult Create() => View();
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
+    
     public IActionResult Create(Usuario usuario)
     {
         if (_context.Usuarios.Any(u => u.Documento == usuario.Documento))

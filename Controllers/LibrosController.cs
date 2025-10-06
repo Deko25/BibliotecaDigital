@@ -19,7 +19,6 @@ public class LibrosController : Controller
     public IActionResult Create() => View();
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public IActionResult Create(Libro libro)
     {
         if (_context.Libros.Any(l => l.Codigo == libro.Codigo))

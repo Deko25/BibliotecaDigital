@@ -5,13 +5,13 @@ public class Libro
 {
     public int Id { get; set; }
 
-    [Required]
+ 
     public string Titulo { get; set; } = null!;
 
-    [Required]
+  
     public string Autor { get; set; } = null!;
 
-    [Required, StringLength(50)]
+    
     public string Codigo { get; set; } = null!; 
 
     public int EjemplaresDisponibles { get; set; } = 0;

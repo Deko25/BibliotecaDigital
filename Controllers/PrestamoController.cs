@@ -28,7 +28,7 @@ public class PrestamosController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
+   
     public IActionResult Create(Prestamo prestamo)
     {
     
@@ -70,7 +70,6 @@ public class PrestamosController : Controller
 
     
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public IActionResult Devolver(int id)
     {
         var prestamo = _context.Prestamos.Include(p => p.Libro).FirstOrDefault(p => p.Id == id);
